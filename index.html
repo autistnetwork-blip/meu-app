@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Meta tags básicas de segurança -->
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+    
+    <title>Conexão TEA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Fredoka', 'sans-serif'],
+              display: ['Fredoka', 'sans-serif'],
+            },
+            colors: {
+              tea: {
+                primary: '#4D96FF',   // Azul Vibrante
+                secondary: '#FF6B6B', // Vermelho Suave
+                accent: '#FFD93D',    // Amarelo
+                green: '#6BCB77',     // Verde
+                dark: '#2D3436',
+                light: '#F7F9FC',
+              },
+              spectrum: {
+                blue: '#3B82F6',
+                red: '#EF4444',
+                yellow: '#EAB308',
+                green: '#22C55E',
+                purple: '#A855F7',
+              }
+            },
+            boxShadow: {
+              'soft': '0 4px 20px -2px rgba(0, 0, 0, 0.1)',
+              'card': '0 0 0 1px rgba(0,0,0,0.03), 0 2px 8px rgba(0,0,0,0.08)',
+              '3d': '0 4px 0 #E2E8F0',
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body {
+        background-color: #F0F2F5;
+        color: #1F2937;
+        -webkit-font-smoothing: antialiased;
+      }
+      /* Scrollbar Invisível */
+      ::-webkit-scrollbar {
+        width: 0px;
+        height: 0px;
+        background: transparent;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: transparent;
+      }
+
+      /* Cubo 3D Animado */
+      .scene-3d {
+        width: 100px;
+        height: 100px;
+        perspective: 600px;
+        margin-bottom: 2rem;
+      }
+      .cube-3d {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        transform-style: preserve-3d;
+        animation: spinCube 8s infinite linear;
+      }
+      .cube-face {
+        position: absolute;
+        width: 100px;
+        height: 100px;
+        border: 2px solid rgba(0,0,0,0.1);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0.95;
+        box-shadow: inset 0 0 15px rgba(0,0,0,0.1);
+      }
+      /* Cores das Faces */
+      .face-front  { transform: rotateY(  0deg) translateZ(50px); background-color: #4D96FF; }
+      .face-back   { transform: rotateY(180deg) translateZ(50px); background-color: #6BCB77; }
+      .face-right  { transform: rotateY( 90deg) translateZ(50px); background-color: #FF6B6B; }
+      .face-left   { transform: rotateY(-90deg) translateZ(50px); background-color: #FFD93D; }
+      .face-top    { transform: rotateX( 90deg) translateZ(50px); background-color: #A855F7; }
+      .face-bottom { transform: rotateX(-90deg) translateZ(50px); background-color: #F472B6; }
+
+      @keyframes spinCube {
+        0% { transform: rotateX(-20deg) rotateY(0deg); }
+        100% { transform: rotateX(-20deg) rotateY(360deg); }
+      }
+
+      /* Efeito de Grade para o Outdoor LED */
+      .led-grid {
+        background-image: 
+          linear-gradient(rgba(0,0,0,0.1) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(0,0,0,0.1) 1px, transparent 1px);
+        background-size: 4px 4px;
+        background-position: center;
+        pointer-events: none;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.1/",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.556.0",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.31.0",
+    "react/": "https://aistudiocdn.com/react@^19.2.1/",
+    "react": "https://aistudiocdn.com/react@^19.2.1"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

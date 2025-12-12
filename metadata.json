@@ -1,0 +1,8 @@
+{
+  "name": "Copy of Copy of Copy of Copy of Copy of Copy of Copy of Copy of Copy of Conexão TEA",
+  "description": "Uma rede social inclusiva e acolhedora dedicada à comunidade autista, famílias e profissionais. Focada em acessibilidade, suporte mútuo e tecnologia assistiva via IA.",
+  "requestFramePermissions": [
+    "microphone",
+    "camera"
+  ]
+}
